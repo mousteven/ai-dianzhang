@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 店長功能進度表</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="AI 店長（LINE AI 客服）20 項功能的開發進度表：AI 客服核心、預約、收款、訂餐、報價、線上購物、集點、評價、多通路、多語言等，分五階段，每項有待做／進行中／完成狀態。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--mute:light-dark(#5a6b80,#9fb3c8);--line:light-dark(#dbe6f0,#1f3550);--card:light-dark(#f3f8fc,#112338);--sky:#4fb3e8;--ok:#1f9d55;--hot:#ff7a1a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:18px;margin:28px 0 8px;color:var(--mute);font-weight:700}
+.sum{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 6px}
+.sum div{background:var(--card);border-radius:12px;padding:10px 14px}.sum b{display:block;font-size:24px}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.item{display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.n{font-weight:800;color:var(--sky);font-size:18px}
+.t b{display:block}.t small{color:var(--mute)}
+.note{display:block;color:var(--hot);font-size:13px;margin-top:2px}
+.st{font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);white-space:nowrap;font-family:inherit}
+.st[data-s=doing]{background:var(--hot);color:#fff;border-color:var(--hot)}
+.st[data-s=done]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.st:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.go{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;color:var(--sky);text-decoration:none;padding:4px 0}.go:focus-visible{outline:2px solid var(--sky)}
+.foot{color:var(--mute);font-size:13px;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>AI 店長功能進度表</h1>
+<p style="color:var(--mute);margin:0">AI 客服是入口，後面一個一個接上功能。做完一項、找 3 家店試用沒問題，再做下一項。</p>
+<div class="sum"><div><b id="cDone">0</b>完成</div><div><b id="cDoing">0</b>進行中</div><div><b id="cTodo">20</b>待做</div></div>
+<div class="bar"><i id="pbar"></i></div>
+<p class="foot" id="msg" style="margin:0"></p>
+
+<h2>第一階段：先做好入口（399 必含）</h2>
+<div class="item" data-id="f01"><span class="n">1</span><span class="t"><b>AI 客服核心</b><small>自助開通表格、回答問題、轉真人、待補題目｜全部行業</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f02"><span class="n">2</span><span class="t"><b>老闆早報</b><small>每天早上：昨天誰問了什麼、哪些還沒回｜全部行業</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+
+<h2>第二階段：讓店家多賺錢</h2>
+<div class="item" data-id="f03"><span class="n">3</span><span class="t"><b>預約</b><small>查空檔、預約、前一天提醒、改期、候補｜美髮、美甲、按摩、診所、補習、維修</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f04"><span class="n">4</span><span class="t"><b>收款與訂金</b><small>AI 直接給付款連結，預約、報價、訂餐、購物都會用到｜全部行業</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f05"><span class="n">5</span><span class="t"><b>訂餐與外帶預購</b><small>點餐、選取餐時間、年菜和團購預購｜餐廳、飲料、烘焙、便當</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f06"><span class="n">6</span><span class="t"><b>報價單</b><small>AI 先問清楚需求，產生報價單草稿，老闆改完再送出｜維修、裝潢、清潔、搬家、印刷</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f07"><span class="n">7</span><span class="t"><b>線上購物</b><small>商品目錄、下單、出貨通知｜零售、二手衣、伴手禮</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+
+<h2>第三階段：讓客人一直回來</h2>
+<div class="item" data-id="f08"><span class="n">8</span><span class="t"><b>會員集點</b><small>消費集點、生日問候、太久沒來的客人提醒｜全部行業</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f09"><span class="n">9</span><span class="t"><b>評價邀請</b><small>服務完邀請留 Google 評論，不送好處、照規定｜全部行業</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f10"><span class="n">10</span><span class="t"><b>優惠與群發</b><small>優惠券、活動通知，先顯示會用掉多少 LINE 則數｜全部行業</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+
+<h2>第四階段：讓客人從更多地方進來</h2>
+<div class="item" data-id="f11"><span class="n">11</span><span class="t"><b>官網聊天小視窗</b><small>店家官網上也有同一個 AI｜全部行業</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f12"><span class="n">12</span><span class="t"><b>FB、IG 私訊</b><small>臉書和 IG 私訊一起接｜年輕客群的店</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f13"><span class="n">13</span><span class="t"><b>多國語言</b><small>英文、印尼文、越南文、泰文、菲律賓話｜觀光區、移工客群</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f14"><span class="n">14</span><span class="t"><b>店家官網（好店頁）</b><small>跟 AI 用同一份資料，改一次兩邊都更新｜全部行業</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+
+<h2>第五階段：行業專用和後台管理</h2>
+<div class="item" data-id="f15"><span class="n">15</span><span class="t"><b>排隊候位</b><small>線上抽號碼牌，快到了通知｜餐廳、診所、手機維修</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f16"><span class="n">16</span><span class="t"><b>活動與課程報名</b><small>報名、繳費、上課提醒｜補習班、才藝教室、工作坊</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f17"><span class="n">17</span><span class="t"><b>報修與表單收件</b><small>收照片和描述，自動整理成工單｜維修、物業、水電</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f18"><span class="n">18</span><span class="t"><b>客訴追蹤</b><small>每件客訴有紀錄和進度，不會忘記回｜全部行業</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f19"><span class="n">19</span><span class="t"><b>月報與分析</b><small>最常被問什麼、哪些生意沒接到、哪個時段最忙｜全部行業</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+<div class="item" data-id="f20"><span class="n">20</span><span class="t"><b>員工排班與庫存提醒</b><small>誰哪天上班、什麼東西快沒了｜多人的店</small><span class="note"></span></span><span class="st" data-s="todo">待做</span></div>
+
+<p class="foot">399 建議包含：1、2、3、9，加上 8 的基本款；其他做成加購或更高方案。電腦 2 號做完一項會在這裡更新狀態和一句說明。</p>
+</main>
+<script>
+const L={todo:'待做',doing:'進行中',done:'完成'},NX={todo:'doing',doing:'done',done:'todo'};
+const rows=[...document.querySelectorAll('.item')];
+function paint(el,s,note,link){const b=el.querySelector('.st');b.dataset.s=s;b.textContent=L[s];el.querySelector('.note').textContent=note||'';let g=el.querySelector('.go');if(link&&/^https:\/\//.test(link)){if(!g){g=document.createElement('a');g.className='go';g.target='_blank';g.rel='noopener';g.textContent='查看目前做到哪 ↗';el.querySelector('.t').append(g)}g.href=link}else if(g)g.remove()}
+function count(){const c={todo:0,doing:0,done:0};rows.forEach(r=>c[r.querySelector('.st').dataset.s]++);cDone.textContent=c.done;cDoing.textContent=c.doing;cTodo.textContent=c.todo;pbar.style.width=(c.done/rows.length*100)+'%'}
+fetch('status.json?'+Date.now()).then(r=>r.json()).then(d=>{for(const[id,v]of Object.entries(d)){const el=document.querySelector(`.item[data-id="${id}"]`);if(el&&L[v.status])paint(el,v.status,v.note,v.link)}count();msg.textContent='最後更新：'+(d._at||'')}).catch(()=>{msg.textContent='讀不到進度，稍後重新整理。'});
+</script>
+</body>
+</html>
